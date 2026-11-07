@@ -102,25 +102,25 @@ public class StudentMarksModal {
 		}
 	}
 
-	public void search()throws SQLException {
-		Connection conn=null;
-		StudentBean bean=null;
+	public void search() throws SQLException {
+		Connection conn = null;
+		StudentBean bean = null;
 		try {
-			//Load Driver
+			// Load Driver
 			Class.forName("com.mysql.cj.jdbc.Driver");
-			
-			//Make Connection
-			conn=DriverManager.getConnection("jdbc:mysql://localhost:3306/practiceModuleSql","root","root");
-			
+
+			// Make Connection
+			conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/practiceModuleSql", "root", "root");
+
 			conn.setAutoCommit(false);
-			
-			//Prepared Statement
-			PreparedStatement pstmt=conn.prepareStatement("Select * from stmarks");
-			
-			ResultSet rs=pstmt.executeQuery();
-			
-			while(rs.next()) {
-				bean= new StudentBean();
+
+			// Prepared Statement
+			PreparedStatement pstmt = conn.prepareStatement("Select * from stmarks");
+
+			ResultSet rs = pstmt.executeQuery();
+
+			while (rs.next()) {
+				bean = new StudentBean();
 				bean.setId(rs.getInt("id"));
 				bean.setRoll(rs.getInt("roll"));
 				bean.setName(rs.getString("name"));
@@ -128,12 +128,48 @@ public class StudentMarksModal {
 				bean.setChem(rs.getInt("chem"));
 				bean.setMaths(rs.getInt("maths"));
 			}
-		}catch(Exception e) {
+		} catch (Exception e) {
 			conn.rollback();
 			e.printStackTrace();
-		}finally {
+		} finally {
 			conn.close();
 		}
 
+	}
+
+	public StudentBean findByPk(StudentBean bean) throws SQLException {
+		Connection conn = null;
+		bean = null;
+
+		try {
+			// Load Driver
+			Class.forName("com.mysql.cj.jdbc.Driver");
+
+			// Make Connection
+			conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/practiceModuleSql", "root", "root");
+
+
+			// PreparedStatement
+
+			PreparedStatement pstmt = conn.prepareStatement("Select * from stmarks where id=?");
+
+			pstmt.setInt(1, bean.getId());
+
+			ResultSet rs = pstmt.executeQuery();
+			while (rs.next()) {
+				bean = new StudentBean();
+				bean.setId(rs.getInt("id"));
+				bean.setRoll(rs.getInt("roll"));
+				bean.setName(rs.getString("name"));
+				bean.setPhy(rs.getInt("phy"));
+				bean.setChem(rs.getInt("chem"));
+				bean.setMaths(rs.getInt("maths"));
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		} finally {
+			conn.close();
+		}
+		return bean;
 	}
 }
