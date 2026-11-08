@@ -134,7 +134,7 @@ public class StudentMarksModal {
 		} finally {
 			conn.close();
 		}
-
+         
 	}
 
 	public StudentBean findByPk(StudentBean bean) throws SQLException {
@@ -147,7 +147,6 @@ public class StudentMarksModal {
 
 			// Make Connection
 			conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/practiceModuleSql", "root", "root");
-
 
 			// PreparedStatement
 
@@ -171,5 +170,41 @@ public class StudentMarksModal {
 			conn.close();
 		}
 		return bean;
+	}
+
+	public StudentBean findByLogin(StudentBean bean) throws SQLException {
+		Connection conn = null;
+		bean = null;
+
+		try {
+			// Load Driver
+			Class.forName("com.mysql.cj.jdbc.Driver");
+
+			// Make Connection
+			conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/practiceModuleSql", "root", "root");
+
+			// Prepared Statement
+			PreparedStatement pstmt = conn.prepareStatement("Select * from stmarks where login=?");
+
+			pstmt.setString(1, bean.getLogin());
+			ResultSet rs = pstmt.executeQuery();
+
+			while (rs.next()) {
+				bean = new StudentBean();
+				bean.setId(rs.getInt("id"));
+				bean.setRoll(rs.getInt("roll"));
+				bean.setName(rs.getString("name"));
+				bean.setPhy(rs.getInt("phy"));
+				bean.setChem(rs.getInt("chem"));
+				bean.setMaths(rs.getInt("maths"));
+				bean.setLogin(rs.getString("login"));
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		} finally {
+			conn.close();
+		}
+		return bean;
+
 	}
 }

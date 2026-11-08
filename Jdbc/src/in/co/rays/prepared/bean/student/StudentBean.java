@@ -8,6 +8,7 @@ public class StudentBean {
 	private int phy;
 	private int chem;
 	private int maths;
+	private String login;
 
 	public int getId() {
 		return id;
@@ -55,6 +56,14 @@ public class StudentBean {
 
 	public void setMaths(int maths) {
 		this.maths = maths;
+	}
+	
+	public void setLogin(String login) {
+		this.login=login;
+	}
+	
+	public String getLogin() {
+		return login;
 	}
 
 }

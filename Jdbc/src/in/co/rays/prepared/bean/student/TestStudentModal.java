@@ -7,7 +7,8 @@ public class TestStudentModal {
 	public static void main(String[] args) throws SQLException {
 		// testAdd();
 		// testUpdate();
-		testDelete();
+		//testDelete();
+		testSearch();
 	}
 
 	public static void testAdd() throws SQLException {
@@ -44,5 +45,13 @@ public class TestStudentModal {
 
 		bean.setId(5);
 		sm.delete(bean);
+	}
+	
+	public static void testSearch() throws SQLException {
+		StudentBean bean=new StudentBean();
+		StudentMarksModal sm= new StudentMarksModal();
+		
+		sm.search();
+		
 	}
 }
