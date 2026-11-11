@@ -74,7 +74,7 @@ public class StudentMarksModal {
 
 	}
 
-	public void delete(StudentBean bean) throws SQLException {
+	public void delete(int id) throws SQLException {
 
 		Connection conn = null;
 		try {
@@ -87,7 +87,7 @@ public class StudentMarksModal {
 
 			// Prepared Statement
 			PreparedStatement pstmt = conn.prepareStatement("Delete from stmarks where id=?");
-			pstmt.setInt(1, bean.getId());
+			pstmt.setInt(1, id);
 
 			pstmt.executeUpdate();
 			System.out.println("Record Deleted Sucessfully");
@@ -102,44 +102,10 @@ public class StudentMarksModal {
 		}
 	}
 
-	public void search() throws SQLException {
+
+	public StudentBean findByPk(int id) throws SQLException {
 		Connection conn = null;
 		StudentBean bean = null;
-		try {
-			// Load Driver
-			Class.forName("com.mysql.cj.jdbc.Driver");
-
-			// Make Connection
-			conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/practiceModuleSql", "root", "root");
-
-			conn.setAutoCommit(false);
-
-			// Prepared Statement
-			PreparedStatement pstmt = conn.prepareStatement("Select * from stmarks");
-
-			ResultSet rs = pstmt.executeQuery();
-
-			while (rs.next()) {
-				bean = new StudentBean();
-				bean.setId(rs.getInt("id"));
-				bean.setRoll(rs.getInt("roll"));
-				bean.setName(rs.getString("name"));
-				bean.setPhy(rs.getInt("phy"));
-				bean.setChem(rs.getInt("chem"));
-				bean.setMaths(rs.getInt("maths"));
-			}
-		} catch (Exception e) {
-			conn.rollback();
-			e.printStackTrace();
-		} finally {
-			conn.close();
-		}
-         
-	}
-
-	public StudentBean findByPk(StudentBean bean) throws SQLException {
-		Connection conn = null;
-		bean = null;
 
 		try {
 			// Load Driver
@@ -152,7 +118,7 @@ public class StudentMarksModal {
 
 			PreparedStatement pstmt = conn.prepareStatement("Select * from stmarks where id=?");
 
-			pstmt.setInt(1, bean.getId());
+			pstmt.setInt(1,id);
 
 			ResultSet rs = pstmt.executeQuery();
 			while (rs.next()) {
@@ -163,6 +129,7 @@ public class StudentMarksModal {
 				bean.setPhy(rs.getInt("phy"));
 				bean.setChem(rs.getInt("chem"));
 				bean.setMaths(rs.getInt("maths"));
+				bean.setLogin(rs.getString("login"));
 			}
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -172,9 +139,9 @@ public class StudentMarksModal {
 		return bean;
 	}
 
-	public StudentBean findByLogin(StudentBean bean) throws SQLException {
+	public StudentBean findByLogin(String login) throws SQLException {
 		Connection conn = null;
-		bean = null;
+		StudentBean bean = null;
 
 		try {
 			// Load Driver
@@ -186,7 +153,7 @@ public class StudentMarksModal {
 			// Prepared Statement
 			PreparedStatement pstmt = conn.prepareStatement("Select * from stmarks where login=?");
 
-			pstmt.setString(1, bean.getLogin());
+			pstmt.setString(1, login);
 			ResultSet rs = pstmt.executeQuery();
 
 			while (rs.next()) {
