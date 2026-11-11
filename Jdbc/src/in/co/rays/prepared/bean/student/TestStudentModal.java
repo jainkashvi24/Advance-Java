@@ -8,8 +8,9 @@ public class TestStudentModal {
 		// testAdd();
 		// testUpdate();
 		// testDelete();
-		 testFindByPk();
-		//testFindByLogin();
+		// testFindByPk();
+		// testFindByLogin();
+		testFindByAuthentication();
 	}
 
 	public static void testAdd() throws SQLException {
@@ -65,13 +66,13 @@ public class TestStudentModal {
 		}
 	}
 
-	public static void testFindByLogin()throws SQLException {
+	public static void testFindByLogin() throws SQLException {
 		StudentBean bean = new StudentBean();
 		StudentMarksModal sm = new StudentMarksModal();
-		String s="kashvijain@gmail.com";
-		bean=sm.findByLogin(s);
-		
-		if(bean!=null) {
+		String s = "kashvijain@gmail.com";
+		bean = sm.findByLogin(s);
+
+		if (bean != null) {
 			System.out.println(bean.getId());
 			System.out.println(bean.getRoll());
 			System.out.println(bean.getName());
@@ -79,7 +80,28 @@ public class TestStudentModal {
 			System.out.println(bean.getChem());
 			System.out.println(bean.getMaths());
 			System.out.println(bean.getLogin());
-		}else {
+		} else {
+			System.out.println("Record Not Found");
+		}
+
+	}
+
+	public static void testFindByAuthentication() throws SQLException {
+		StudentBean bean = new StudentBean();
+		StudentMarksModal sm = new StudentMarksModal();
+		String s = "kashvijain@gmail.com";
+		String p = "pass@123";
+		bean = sm.findByAuthentication(s, p);
+
+		if (bean != null) {
+			System.out.println(bean.getId());
+			System.out.println(bean.getRoll());
+			System.out.println(bean.getName());
+			System.out.println(bean.getPhy());
+			System.out.println(bean.getChem());
+			System.out.println(bean.getMaths());
+			System.out.println(bean.getLogin());
+		} else {
 			System.out.println("Record Not Found");
 		}
 
