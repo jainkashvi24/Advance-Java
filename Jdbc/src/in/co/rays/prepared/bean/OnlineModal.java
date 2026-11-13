@@ -3,6 +3,7 @@ package in.co.rays.prepared.bean;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class OnlineModal {
@@ -68,28 +69,62 @@ public class OnlineModal {
 			conn.close();
 		}
 	}
-	
+
 	public void delete(int id) throws SQLException {
-		Connection conn=null;
+		Connection conn = null;
 		try {
-			//Load Driver
+			// Load Driver
 			Class.forName("com.mysql.cj.jdbc.Driver");
-			//Make Connection
-			conn=DriverManager.getConnection("jdbc:mysql://localhost:3306/practiceModuleSql","root","root");
+			// Make Connection
+			conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/practiceModuleSql", "root", "root");
 			conn.setAutoCommit(false);
-			//prepare statement
-			PreparedStatement pstmt=conn.prepareStatement("Delete * from online where id=?");
-			
-			pstmt.setInt(1,id);
+			// prepare statement
+			PreparedStatement pstmt = conn.prepareStatement("Delete * from online where id=?");
+
+			pstmt.setInt(1, id);
 			pstmt.executeUpdate();
 			conn.commit();
 			System.out.println("Record Delete Successfully");
-		}catch(Exception e) {
+		} catch (Exception e) {
 			conn.rollback();
 			e.printStackTrace();
-		}finally {
+		} finally {
 			conn.close();
 		}
+	}
+
+	public OnlineBean findByPk(int id) throws SQLException {
+		Connection conn = null;
+		OnlineBean bean = null;
+
+		try {
+			// Load Driver
+			Class.forName("com.mysql.cj.jdbc.Driver");
+
+			// Make Connection
+			conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/practiceModuleSql", "root", "root");
+
+			// Prepare Statement
+			PreparedStatement pstmt = conn.prepareStatement("Select * from online where id=?");
+
+			pstmt.setInt(1, id);
+
+			ResultSet rs = pstmt.executeQuery();
+
+			while (rs.next()) {
+				bean = new OnlineBean();
+				bean.setId(rs.getInt("id"));
+				bean.setName(rs.getString("name"));
+				bean.setPrice(rs.getDouble("price"));
+				bean.setCategory(rs.getString("category"));
+				bean.setStock(rs.getInt("stock"));
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		} finally {
+			conn.close();
+		}
+		return bean;
 	}
 
 }

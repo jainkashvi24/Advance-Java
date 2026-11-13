@@ -8,6 +8,7 @@ public class TestOnline {
 			// testInsert();
 			// testUpdate();
 			// testDelete();
+			// testFindByPk();
 		} catch (Exception e) {
 			System.out.println(e.getMessage());
 		}
@@ -40,6 +41,20 @@ public class TestOnline {
 	public static void testDelete() throws SQLException {
 		OnlineModal om = new OnlineModal();
 		om.delete(1);
+	}
+
+	public static void testFindByPk() throws SQLException {
+		OnlineModal om = new OnlineModal();
+		OnlineBean bean = new OnlineBean();
+
+		bean = om.findByPk(1);
+		if (bean != null) {
+			System.out.println(bean.getId());
+			System.out.println(bean.getName());
+			System.out.println(bean.getPrice());
+			System.out.println(bean.getCategory());
+			System.out.println(bean.getStock());
+		}
 	}
 
 }
