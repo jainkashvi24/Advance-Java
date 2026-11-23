@@ -127,15 +127,19 @@ public class MovieModel {
 			// Load Driver
 			Class.forName("com.mysql.cj.jdbc.Driver");
 			// Make Connection
-			conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/practiceModuleSql");
+			conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/practiceModuleSql", "root", "root");
 
 			// PreparedStatement
 			PreparedStatement ps = conn.prepareStatement("Select * from movie where id=?");
+			ps.setInt(1, id);
 			ResultSet rs = ps.executeQuery();
 			while (rs.next()) {
 				bean = new MovieBean();
 				bean.setId(rs.getInt("id"));
 				bean.setName(rs.getString("name"));
+				bean.setSeatNo(rs.getString("seatNo"));
+				bean.setShowTime(rs.getString("showTime"));
+				bean.setPrice(rs.getDouble("price"));
 			}
 		} catch (Exception e) {
 			e.printStackTrace();

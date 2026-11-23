@@ -3,7 +3,9 @@ package in.co.rays.practiceModule.movie;
 public class MovieBean {
 
 	private int id;
+
 	private String name;
+
 	private String seatNo;
 	private String showTime;
 	private double price;
