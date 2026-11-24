@@ -5,8 +5,38 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class UserModel {
+
+	public int nextPk() throws SQLException {
+		Connection conn = null;
+		int pk = 0;
+		try {
+			// Load Driver
+			Class.forName("com.mysql.cj.jdbc.Driver");
+
+			// Make Connection
+			conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/practiceModuleSql", "root", "root");
+			conn.setAutoCommit(false);
+
+			// Prepare Statement
+			PreparedStatement ps = conn.prepareStatement("Select max(id) from user");
+			ResultSet rs = ps.executeQuery();
+			while (rs.next()) {
+				pk = rs.getInt(1);
+			}
+			pk = pk + 1;
+
+		} catch (Exception e) {
+			conn.rollback();
+			e.printStackTrace();
+		} finally {
+			conn.close();
+		}
+		return pk;
+	}
 
 	public int add(UserBean bean) throws SQLException {
 		Connection conn = null;
@@ -22,7 +52,7 @@ public class UserModel {
 			// PreparedStatement
 			PreparedStatement ps = conn.prepareStatement("insert into user values(?,?,?,?,?,?)");
 
-			ps.setInt(1, bean.getId());
+			ps.setInt(1, nextPk());
 			ps.setString(2, bean.getFirstName());
 			ps.setString(3, bean.getLastName());
 			ps.setString(4, bean.getLogin());
@@ -124,10 +154,10 @@ public class UserModel {
 				bean = new UserBean();
 				bean.setId(rs.getInt("id"));
 				bean.setFirstName(rs.getString("firstName"));
-                bean.setLastName(rs.getString("lastName"));
-                bean.setLogin(rs.getString("login"));
-                bean.setPassword(rs.getString("password"));
-                bean.setDob(rs.getDate("dob"));
+				bean.setLastName(rs.getString("lastName"));
+				bean.setLogin(rs.getString("login"));
+				bean.setPassword(rs.getString("password"));
+				bean.setDob(rs.getDate("dob"));
 			}
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -144,7 +174,57 @@ public class UserModel {
 		}
 		return null;
 	}
-	
-	
+
+	public List<UserBean> search(UserBean bean, int pageNo, int pageSize) throws Exception {
+		Connection conn = null;
+		List<UserBean> list = new ArrayList<>();
+		StringBuffer sql = new StringBuffer("Select * from user where 1=1");
+
+		if (bean != null) {
+			if (bean.getId() > 0) {
+				sql.append("and id=" + bean.getId());
+			}
+			if (bean.getFirstName() != null && bean.getFirstName().length() > 0) {
+				sql.append("and firstName like '" + bean.getFirstName() + "%'");
+			}
+			if (bean.getLastName() != null && bean.getLastName().length() > 0) {
+				sql.append("and lastName like '" + bean.getLastName() + "%'");
+			}
+		}
+		if (pageSize > 0) {
+			int index = (pageNo - 1) * pageSize;
+			sql.append("limit" + index + "," + pageSize);
+		}
+
+		System.out.println("sql ========>" + sql.toString());
+
+		try {
+			// Load Driver
+			Class.forName("com.mysql.cj.jdbc.Driver");
+			// Make connection
+			conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/practiceModeuleSql", "root", "root");
+
+			// PreparedStatement
+			PreparedStatement ps = conn.prepareStatement(sql.toString());
+			ResultSet rs = ps.executeQuery();
+
+			while (rs.next()) {
+				bean = new UserBean();
+				bean.setId(rs.getInt("id"));
+				bean.setFirstName(rs.getString("firstName"));
+				bean.setLastName(rs.getString("lastName"));
+				bean.setLogin(rs.getString("login"));
+				bean.setPassword(rs.getString("password"));
+				bean.setDob(rs.getDate("dob"));
+				list.add(bean);
+			}
+		} catch (Exception e) {
+			conn.rollback();
+			e.printStackTrace();
+		} finally {
+			conn.close();
+		}
+		return list;
+	}
 
 }
