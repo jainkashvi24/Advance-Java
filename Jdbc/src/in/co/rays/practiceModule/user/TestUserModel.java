@@ -1,7 +1,6 @@
 package in.co.rays.practiceModule.user;
 
-import java.sql.SQLException;
-import java.text.ParseException;
+
 import java.text.SimpleDateFormat;
 
 public class TestUserModel {
@@ -13,15 +12,18 @@ public class TestUserModel {
 			// testDelete();
 			// testFindByPk();
 			// testFindByLogin();
+			// testSearch();
 		} catch (Exception e) {
 			System.out.println(e.getMessage());
 		}
 	}
 
-	public static void testAdd() throws SQLException, ParseException {
+	public static void testAdd() throws Exception {
 		SimpleDateFormat sf = new SimpleDateFormat("yyyy/MM/dd");
+
 		UserModel um = new UserModel();
 		UserBean bean = new UserBean();
+
 		bean.setId(um.nextPk());
 		bean.setFirstName("Kashvi");
 		bean.setLastName("Jain");
@@ -33,8 +35,10 @@ public class TestUserModel {
 
 	public static void testUpdate() throws Exception {
 		SimpleDateFormat sf = new SimpleDateFormat("yyyy/MM/dd");
+
 		UserModel um = new UserModel();
 		UserBean bean = new UserBean();
+
 		bean.setId(1);
 		bean.setFirstName("Kashvi");
 		bean.setLastName("Jain");
@@ -44,17 +48,33 @@ public class TestUserModel {
 		um.update(bean);
 	}
 
-	public static void testDelete() throws SQLException {
-		UserModel um=new UserModel();
+	public static void testDelete() throws Exception {
+		UserModel um = new UserModel();
+
 		um.delete(1);
 	}
 
-	public static void testFindByPk() throws SQLException {
-		UserModel um=new UserModel();
-		um.findByPk(1);
+	public static void testFindByPk() throws Exception {
+		UserModel um = new UserModel();
+		UserBean bean = um.findByPk(1);
+
+		if (bean != null) {
+			System.out.println(bean.getId());
+			System.out.println(bean.getFirstName());
+			System.out.println(bean);
+		}
 	}
 
-	public static void testFindByLogin() {
+	public static void testFindByLogin() throws Exception {
+		UserModel um = new UserModel();
+		UserBean bean = um.findByLogin("kashvi@24gmail.com");
+		
+		if(bean!=null) {
+			System.out.println(bean.getId());
+			System.out.println(bean.getFirstName());
+		}
+		
+
 	}
 
 }
