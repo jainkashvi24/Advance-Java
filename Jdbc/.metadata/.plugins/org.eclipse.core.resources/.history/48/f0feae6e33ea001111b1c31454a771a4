@@ -1,0 +1,20 @@
+package in.co.rays.jdbcDataSource.LostFound;
+
+import java.sql.Connection;
+
+import in.co.rays.util.JDBCDataSource;
+
+public class LostFoundModel {
+	public void add(LostBean bean) {
+		Connection conn=null;
+		
+	}
+	public int nextPk() {}
+	public LostBean findByContact(LostBean bean) {}
+	public void update() {}
+	public void delete() {}
+	public LostBean findByPk() {}
+	public LostBean search() {}
+	
+
+}

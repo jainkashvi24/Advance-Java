@@ -1,0 +1,57 @@
+package in.co.rays.jdbcDataSource.LostFound;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+
+import in.co.rays.util.JDBCDataSource;
+
+public class LostFoundModel {
+	public void add(LostBean bean) {
+		Connection conn = null;
+		LostBean existBean = findByContact(bean.getContact());
+
+		if (existBean != null) {
+			throw new RuntimeException("login already exist");
+		}
+
+		try {
+			conn = JDBCDataSource.getConnection();
+			conn.setAutoCommit(false);
+			PreparedStatement pstmt = conn.prepareStatement("Insert into lost valuse(?,?,?,?,?)");
+			pstmt.setInt(1, bean.getId());
+			pstmt.setString(2, bean.getName());
+			pstmt.setString(3, bean.getColor());
+			pstmt.setString(4, bean.getLocation());
+			pstmt.setString(5, bean.getContact());
+
+			pstmt.executeUpdate();
+			System.out.println("Record Inserted");
+			conn.commit();
+		} catch (Exception e) {
+			JDBCDataSource.trnRollBack(conn);
+			e.printStackTrace();
+		} finally {
+			JDBCDataSource.closeConnection(conn);
+		}
+
+	}
+
+	public int nextPk() {
+	}
+
+	public LostBean findByContact(LostBean bean) {
+	}
+
+	public void update() {
+	}
+
+	public void delete() {
+	}
+
+	public LostBean findByPk() {
+	}
+
+	public LostBean search() {
+	}
+
+}
