@@ -1,7 +1,8 @@
 package in.co.rays.practiceModule.user;
 
-
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.List;
 
 public class TestUserModel {
 
@@ -61,20 +62,30 @@ public class TestUserModel {
 		if (bean != null) {
 			System.out.println(bean.getId());
 			System.out.println(bean.getFirstName());
-			System.out.println(bean);
+			System.out.println(bean.getLastName());
+			System.out.println(bean.getLogin());
+			System.out.println(bean.getPassword());
 		}
 	}
 
 	public static void testFindByLogin() throws Exception {
 		UserModel um = new UserModel();
 		UserBean bean = um.findByLogin("kashvi@24gmail.com");
-		
-		if(bean!=null) {
+
+		if (bean != null) {
 			System.out.println(bean.getId());
 			System.out.println(bean.getFirstName());
+			System.out.println(bean.getLastName());
+			System.out.println(bean.getLogin());
+			System.out.println(bean.getPassword());
 		}
-		
 
 	}
 
+	public static void testSearch() throws Exception {
+		UserModel um = new UserModel();
+		UserBean bean = new UserBean();
+		List<UserBean> list = new ArrayList<>();
+		um.search(bean, 1, 5);
+	}
 }

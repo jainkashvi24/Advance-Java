@@ -109,7 +109,7 @@ public class LostFoundModel {
 			pstmt.setString(3, bean.getLocation());
 			pstmt.setString(4, bean.getContact());
 			pstmt.setInt(5, bean.getId());
-			
+
 			pstmt.executeUpdate();
 			conn.commit();
 		} catch (Exception e) {
@@ -122,6 +122,11 @@ public class LostFoundModel {
 
 	public void delete(int id) {
 		Connection conn = null;
+		LostBean existBean = findByPk(id);
+
+		if (existBean == null)
+			throw new RuntimeException("Id not found");
+
 		try {
 			conn = JDBCDataSource.getConnection();
 			conn.setAutoCommit(false);
@@ -151,6 +156,7 @@ public class LostFoundModel {
 
 			ResultSet rs = pstmt.executeQuery();
 			while (rs.next()) {
+				bean = new LostBean();
 				bean.setId(rs.getInt("id"));
 				bean.setName(rs.getString("name"));
 				bean.setColor(rs.getString("color"));
