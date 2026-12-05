@@ -1,5 +1,0 @@
-package in.co.rays.jdbcDataSource.LostFound;
-
-public class TestLostModel {
-
-}

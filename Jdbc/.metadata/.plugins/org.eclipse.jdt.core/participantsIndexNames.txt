@@ -1,3 +1,0 @@
-INDEX VERSION 1.134
-F:\RaysSoftware\JDBC\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\2133545581.index
-\JarvisAI\src\main\resources

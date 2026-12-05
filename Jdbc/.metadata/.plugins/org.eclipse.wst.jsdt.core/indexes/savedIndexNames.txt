@@ -1,8 +1,0 @@
-INDEX VERSION 1.4+F:\RaysSoftware\JDBC\.metadata\.plugins\org.eclipse.wst.jsdt.core\indexes
-561016813.index
-3071096476.index
-1384747930.index
-4003103727.index
-4269949088.index
-2437144642.index
-2133545581.index
