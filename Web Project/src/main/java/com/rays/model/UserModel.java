@@ -234,4 +234,8 @@ public class UserModel {
 		}
 		return pk + 1;
 	}
+	
+	public UserBean forgetPassword(String login) {
+		return findByLogin(login);
+	}
 }

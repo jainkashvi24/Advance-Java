@@ -5,6 +5,7 @@ import java.text.SimpleDateFormat;
 
 import com.rays.bean.UserBean;
 import com.rays.model.UserModel;
+import com.rays.util.ServletUtility;
 
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
@@ -18,29 +19,33 @@ public class UserRegistrationCtl extends HttpServlet {
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		
-		RequestDispatcher rd = request.getRequestDispatcher("UserRegistrationView.jsp");
-		rd.forward(request, response);
+
+		/*
+		 * RequestDispatcher rd =
+		 * request.getRequestDispatcher("UserRegistrationView.jsp"); rd.forward(request,
+		 * response);
+		 */
+		ServletUtility.forward("UserRegistrationView.jsp", request, response);
 
 	}
 
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
+
+		UserBean bean = new UserBean();
+		UserModel model = new UserModel();
+		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+
+		String firstN = request.getParameter("firstName");
+		String lastN = request.getParameter("lastName");
+		String login = request.getParameter("login");
+		String password = request.getParameter("password");
+		String dob = request.getParameter("dob");
+
+		System.out.println("First Name : " + firstN + " Last Name : " + " Login : " + login + " Password : " + password
+				+ " DOB : " + dob);
+
 		try {
-
-			UserBean bean = new UserBean();
-			UserModel model = new UserModel();
-			SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
-
-			String firstN = request.getParameter("firstName");
-			String lastN = request.getParameter("lastName");
-			String login = request.getParameter("login");
-			String password = request.getParameter("password");
-			String dob = request.getParameter("dob");
-
-			System.out.println("First Name : " + firstN + " Last Name : " + " Login : " + login + " Password : "
-					+ password + " DOB : " + dob);
-
 			bean.setFirstName(firstN);
 			bean.setLastName(lastN);
 			bean.setLogin(login);

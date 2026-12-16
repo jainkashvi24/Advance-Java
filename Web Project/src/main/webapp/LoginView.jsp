@@ -36,8 +36,9 @@
 					<th></th>
 					<td><input type="submit" name="operation" value="Login"></td>
 				</tr>
-			</table>
+							</table>
 		</form>
+		 <a href="ForgetCtl">Forget Password</a>
 	</div>
 	<%@ include file="Footer.jsp"%>
 </body>

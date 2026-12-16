@@ -2,6 +2,8 @@ package com.rays.controller;
 
 import java.io.IOException;
 
+import com.rays.util.ServletUtility;
+
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -16,8 +18,11 @@ public class WelcomeCtl extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 
-		RequestDispatcher rd = request.getRequestDispatcher("WelcomeView.jsp");
-		rd.forward(request, response);
+		/*
+		 * RequestDispatcher rd = request.getRequestDispatcher("WelcomeView.jsp");
+		 * rd.forward(request, response);
+		 */
+		ServletUtility.forward("WelcomeView.jsp", request, response);
 
 	}
 
