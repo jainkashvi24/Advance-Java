@@ -58,8 +58,12 @@ public class UserRegistrationCtl extends HttpServlet {
 			request.setAttribute("error", e.getMessage());
 			e.printStackTrace();
 		}
-		RequestDispatcher rd = request.getRequestDispatcher("UserRegistrationView.jsp");
-		rd.forward(request, response);
+		/*
+		 * RequestDispatcher rd =
+		 * request.getRequestDispatcher("UserRegistrationView.jsp"); rd.forward(request,
+		 * response);
+		 */
+		ServletUtility.forward("UserRegistrationView.jsp", request, response);
 	}
 
 }

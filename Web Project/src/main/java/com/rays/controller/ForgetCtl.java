@@ -6,7 +6,6 @@ import com.rays.bean.UserBean;
 import com.rays.model.UserModel;
 import com.rays.util.ServletUtility;
 
-import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;

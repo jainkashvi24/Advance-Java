@@ -19,8 +19,11 @@
 		Hii,
 		<%=bean.getFirstName()%></h2>
 	<div align="center">
-		<a href="LoginCtl?operation=logout">Logout</a> | <a href="#">Add
-			User</a> | <a href="UserListCtl">User List</a> |
+		<a href="LoginCtl?operation=logout">Logout</a> | 
+		<a href="#">Add User</a> |
+		<a href="UserListCtl">User List</a> |
+        <a href="MarkSheetCtl">ADD MarkSheet</a>
+        <a href="MarkSheetListCtl">MarkSheet List</a>			
 	</div>
 
 	<%

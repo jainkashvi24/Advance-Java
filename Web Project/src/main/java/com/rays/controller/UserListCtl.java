@@ -3,13 +3,12 @@ package com.rays.controller;
 import java.io.IOException;
 import java.util.List;
 
-import jakarta.servlet.annotation.WebServlet;
-
 import com.rays.bean.UserBean;
 import com.rays.model.UserModel;
 import com.rays.util.ServletUtility;
 
 import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
