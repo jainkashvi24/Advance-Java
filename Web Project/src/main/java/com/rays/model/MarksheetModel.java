@@ -122,7 +122,7 @@ public class MarksheetModel {
 			}
 			if (pageNo > 0) {
 				int index = (pageNo - 1) * pageSize;
-				sql.append(" and limit " + index + " , " + pageSize);
+				sql.append(" limit " + index + " , " + pageSize);
 
 			}
 			System.out.println("Sql=====>" + sql.toString());
@@ -138,13 +138,13 @@ public class MarksheetModel {
 				bean.setPhysics(rs.getInt("phy"));
 				bean.setChemistry(rs.getInt("chem"));
 				bean.setMaths(rs.getInt("maths"));
+				bean.setLogin(rs.getString("login"));
 				list.add(bean);
 			}
 			System.out.println("Record Search Successfully");
 
 		} catch (Exception e) {
 			e.printStackTrace();
-			JDBCDataSource.trnRollBack(conn);
 		} finally {
 			JDBCDataSource.closeConnection(conn);
 		}
@@ -175,7 +175,6 @@ public class MarksheetModel {
 
 		} catch (Exception e) {
 			e.printStackTrace();
-			JDBCDataSource.trnRollBack(conn);
 		} finally {
 			JDBCDataSource.closeConnection(conn);
 		}
@@ -194,6 +193,8 @@ public class MarksheetModel {
 			}
 		} catch (Exception e) {
 			e.printStackTrace();
+		}finally {
+			JDBCDataSource.closeConnection(conn);
 		}
 		return pk + 1;
 	}

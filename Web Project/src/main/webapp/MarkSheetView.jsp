@@ -19,7 +19,7 @@ String success = (String) request.getAttribute("success");
 
 		<h2 style="color: red"><%=error != null ? error : " "%>
 		</h2>
-		<form action="MarkSheetCtl" method="post">
+		<form action="MarkSheetCtl.do" method="post">
 			<table>
 				<tr>
 					<th>Roll No:</th>

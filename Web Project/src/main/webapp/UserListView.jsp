@@ -23,7 +23,7 @@
 		<h2 style="color: red">
 			<%=error != null ? error : ""%>
 		</h2>
-		<form action="UserListCtl" method="post">
+		<form action="UserListCtl.do" method="post">
 			<input type="hidden" name="pageNo" value="<%=pageNo%>">
 			<table>
 				<tr>

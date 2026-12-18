@@ -8,6 +8,7 @@
 <title>Header</title>
 </head>
 <body>
+<div align="center">
 	<%
 	// UserBean bean=(UserBean)request.getAttribute("user");
 	UserBean bean = (UserBean) session.getAttribute("user");
@@ -18,21 +19,18 @@
 	<h2>
 		Hii,
 		<%=bean.getFirstName()%></h2>
-	<div align="center">
-		<a href="LoginCtl?operation=logout">Logout</a> | 
-		<a href="#">Add User</a> |
-		<a href="UserListCtl">User List</a> |
-        <a href="MarkSheetCtl">ADD MarkSheet</a>
-        <a href="MarkSheetListCtl">MarkSheet List</a>			
-	</div>
+	<a href="LoginCtl?operation=logout">Logout</a> |
+	<a href="#">Add User</a> |
+	<a href="UserListCtl.do">User List</a> |
+	<a href="MarkSheetCtl.do">ADD MarkSheet</a> |
+	<a href="MarkSheetListCtl.do">MarkSheet List</a>
 
 	<%
 	} else {
 	%>
 	<h2>Hii, Guest</h2>
-	<div align="center">
-		<a href="LoginCtl">Login</a> | <a href="UserRegistrationCtl">SignUp</a>
-	</div>
+	<a href="LoginCtl">Login</a> |
+	<a href="UserRegistrationCtl">SignUp</a> |
 	<%
 	}
 	%>
@@ -40,5 +38,6 @@
 	<a href="WelcomeCtl">Home</a>
 	<br>
 	<hr>
+	</div>
 </body>
 </html>

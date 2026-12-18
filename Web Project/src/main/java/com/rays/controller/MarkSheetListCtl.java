@@ -16,7 +16,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 
-@WebServlet("/MarkSheetListCtl")
+@WebServlet("/MarkSheetListCtl.do")
 public class MarkSheetListCtl extends HttpServlet {
 
 
