@@ -21,10 +21,7 @@ public class MarkSheetCtl extends HttpServlet {
 	}
 
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
-			throws ServletException, IOException {
-
-		
-		
+			throws ServletException, IOException {		
 		int roll = Integer.parseInt(request.getParameter("roll"));
 		String name = request.getParameter("name");
 		int phy = Integer.parseInt(request.getParameter("phy"));

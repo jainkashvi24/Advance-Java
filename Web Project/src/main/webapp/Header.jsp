@@ -8,36 +8,35 @@
 <title>Header</title>
 </head>
 <body>
-<div align="center">
-	<%
-	// UserBean bean=(UserBean)request.getAttribute("user");
-	UserBean bean = (UserBean) session.getAttribute("user");
-	%>
-	<%
-	if (bean != null) {
-	%>
-	<h2>
-		Hii,
-		<%=bean.getFirstName()%></h2>
-	<a href="LoginCtl?operation=logout">Logout</a> |
-	<a href="#">Add User</a> |
-	<a href="UserListCtl.do">User List</a> |
-	<a href="MarkSheetCtl.do">ADD MarkSheet</a> |
-	<a href="MarkSheetListCtl.do">MarkSheet List</a>
+	<div align="center">
+		<%
+		// UserBean bean=(UserBean)request.getAttribute("user");
+		UserBean bean = (UserBean) session.getAttribute("user");
+		%>
+		<%
+		if (bean != null) {
+		%>
+		<h2>
+			Hii,
+			<%=bean.getFirstName()%></h2>
+		<a href="LoginCtl?operation=logout">Logout</a> | <a href="UserCtl.do">Add
+			User</a> | <a href="UserListCtl.do">User List</a> | <a
+			href="MarkSheetCtl.do">ADD MarkSheet</a> | <a
+			href="MarkSheetListCtl.do">MarkSheet List</a> | <a href="LostCtl.do">Add
+			Lost Item</a>| <a href="LostListCtl.do">Lost List</a>
 
-	<%
-	} else {
-	%>
-	<h2>Hii, Guest</h2>
-	<a href="LoginCtl">Login</a> |
-	<a href="UserRegistrationCtl">SignUp</a> |
-	<%
-	}
-	%>
+		<%
+		} else {
+		%>
+		<h2>Hii, Guest</h2>
+		<a href="LoginCtl">Login</a> | <a href="UserRegistrationCtl">SignUp</a>
+		|
+		<%
+		}
+		%>
 
-	<a href="WelcomeCtl">Home</a>
-	<br>
-	<hr>
+		<a href="WelcomeCtl">Home</a> <br>
+		<hr>
 	</div>
 </body>
 </html>

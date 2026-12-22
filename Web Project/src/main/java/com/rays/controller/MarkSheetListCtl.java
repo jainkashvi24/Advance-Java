@@ -22,14 +22,18 @@ public class MarkSheetListCtl extends HttpServlet {
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
+		
 		MarksheetModel model=new MarksheetModel();
 		MarksheetBean bean=new MarksheetBean();
+		
 		int pageNo=1;
 		int pageSize=5;
+		
 		List<MarksheetBean>list=model.search(bean, pageNo, pageSize);
 		request.setAttribute("list", list);
 		request.setAttribute("pageNo",pageNo);
 		request.setAttribute("pageSize", pageSize);
+		
 		System.out.println("List Size=======>"+list.size());
 		if(list.size()==0) {
 			request.setAttribute("error","Record Not Found");

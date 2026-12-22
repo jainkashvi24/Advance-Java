@@ -1,6 +1,6 @@
 <%@page import="java.util.Iterator"%>
 <%@page import="java.util.List"%>
-<%@page import="com.rays.bean.UserBean" %>
+<%@page import="com.rays.bean.UserBean"%>
 
 <!DOCTYPE html>
 <html>
@@ -37,11 +37,13 @@
 			<table border="2px" width="100%">
 
 				<tr style="background: lightgreen;">
+					<th>Delete</th>
 					<th>SNo.</th>
 					<th>First Name</th>
 					<th>Last Name</th>
 					<th>Login</th>
 					<th>DOB</th>
+					<th>Edit</th>
 				</tr>
 
 				<%
@@ -50,11 +52,13 @@
 				%>
 
 				<tr align="center" style="background: yellow;">
+				<td><input type="checkbox" value="<%=bean.getId() %>" name="ids"></td>
 					<td><%=index++%></td>
 					<td><%=userBean.getFirstName()%></td>
 					<td><%=userBean.getLastName()%></td>
 					<td><%=userBean.getLogin()%></td>
 					<td><%=userBean.getDob()%></td>
+					<td><a href="AddUserCtl.do">Edit</a></td>
 				</tr>
 				<%
 				}
@@ -70,7 +74,7 @@
 					<td align="center"><input type="submit" name="operation"
 						value="delete" disabled></td>
 					<td align="right"><input type="submit" name="operation"
-						value="next" <%=list.size()<pageSize ? "disabled" : ""%>></td>
+						value="next" <%=list.size() < pageSize ? "disabled" : ""%>></td>
 				</tr>
 
 			</table>

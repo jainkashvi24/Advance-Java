@@ -1,5 +1,3 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-	pageEncoding="UTF-8"%>
 <%@page import="com.rays.bean.MarksheetBean"%>
 <%@page import="java.util.List"%>
 <%@page import="java.util.Iterator"%>
@@ -14,6 +12,7 @@
 	List<MarksheetBean> list = (List<MarksheetBean>) request.getAttribute("list");
 	int pageNo = (int) request.getAttribute("pageNo");
 	int pageSize = (int) request.getAttribute("pageSize");
+	
 	String error = (String) request.getAttribute("error");
 	int index = ((pageNo - 1) * pageSize) + 1;
 	Iterator<MarksheetBean> it = list.iterator();
