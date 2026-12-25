@@ -9,7 +9,7 @@
 <body>
 	<%@ include file="Header.jsp"%>
 	<div align="center">
-		<h1>Welcome to my Web Site <%=bean !=null ? "(" + bean.getFirstName()+")":""%></h1>
+		<h1>Welcome to my Web Site <%=userBean !=null ? "(" + userBean.getFirstName()+")":""%></h1>
 	</div>
 	<%@ include file="Footer.jsp" %>
 </body>

@@ -11,14 +11,14 @@
 	<div align="center">
 		<%
 		// UserBean bean=(UserBean)request.getAttribute("user");
-		UserBean bean = (UserBean) session.getAttribute("user");
+		UserBean userBean = (UserBean) session.getAttribute("user");
 		%>
 		<%
-		if (bean != null) {
+		if (userBean != null) {
 		%>
 		<h2>
 			Hii,
-			<%=bean.getFirstName()%></h2>
+			<%=userBean.getFirstName()%></h2>
 		<a href="LoginCtl?operation=logout">Logout</a> | <a href="UserCtl.do">Add
 			User</a> | <a href="UserListCtl.do">User List</a> | <a
 			href="MarkSheetCtl.do">ADD MarkSheet</a> | <a

@@ -8,11 +8,13 @@
 	<%
 	String success = (String) request.getAttribute("success");
 	String error = (String) request.getAttribute("error");
+	UserBean bean = (UserBean) request.getAttribute("bean");
 	%>
 	<%@ include file="Header.jsp"%>
+
 	<div align="center">
 
-		<h1>User Registration</h1>
+		<h1><%=bean != null ? "Update User" : "Add User"%></h1>
 
 		<h2 style="color: green"><%=success != null ? success : " "%>
 		</h2>

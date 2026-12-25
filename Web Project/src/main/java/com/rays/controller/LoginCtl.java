@@ -104,7 +104,7 @@ public class LoginCtl extends HttpServlet {
 			 * System.out.println("User Login successfully");
 			 * request.setAttribute("success", "User Login successfully");
 			 */
-			RequestDispatcher rd = request.getRequestDispatcher("WelcomeCtl");
+			//RequestDispatcher rd = request.getRequestDispatcher("WelcomeCtl");
 			/* rd.forward(request, response); */
 			// request.setAttribute("user", bean);
 			System.out.println("user login successfully");

@@ -20,7 +20,7 @@
 <body>
 	<div id="footer">
 		<hr>
-		<h3>&copy; Kashvi</h3>
+		<h3>&copy; Copyrights RAYS Technologies</h3>
 	</div>
 </body>
 </html>

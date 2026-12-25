@@ -58,6 +58,17 @@ public class UserListCtl extends HttpServlet{
 			pageNo=1;
 			bean.setFirstName(request.getParameter("firstName"));
 		}
+		if(op.equals("delete")) {
+			String[] ids=request.getParameterValues(op);
+			if(ids!=null && ids.length>0) {
+				for(String id:ids) {
+				model.delete(Integer.parseInt(id));
+				}
+				request.setAttribute("success", "record delete Successfully");
+			}else {
+				request.setAttribute("error", "Select at least one for delete");
+			}
+		}
 		
 		List<UserBean>list=model.search(bean, pageNo, pageSize);
 		request.setAttribute("list", list);

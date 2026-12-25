@@ -4,9 +4,7 @@ import java.io.IOException;
 import java.util.List;
 
 import com.rays.bean.MarksheetBean;
-import com.rays.bean.UserBean;
 import com.rays.model.MarksheetModel;
-import com.rays.model.UserModel;
 import com.rays.util.ServletUtility;
 
 import jakarta.servlet.ServletException;

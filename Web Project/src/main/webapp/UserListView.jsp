@@ -48,16 +48,16 @@
 
 				<%
 				while (it.hasNext()) {
-					UserBean userBean = it.next();
+					UserBean bean = it.next();
 				%>
 
 				<tr align="center" style="background: yellow;">
 				<td><input type="checkbox" value="<%=bean.getId() %>" name="ids"></td>
 					<td><%=index++%></td>
-					<td><%=userBean.getFirstName()%></td>
-					<td><%=userBean.getLastName()%></td>
-					<td><%=userBean.getLogin()%></td>
-					<td><%=userBean.getDob()%></td>
+					<td><%=bean.getFirstName()%></td>
+					<td><%=bean.getLastName()%></td>
+					<td><%=bean.getLogin()%></td>
+					<td><%=bean.getDob()%></td>
 					<td><a href="AddUserCtl.do">Edit</a></td>
 				</tr>
 				<%
