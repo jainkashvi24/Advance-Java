@@ -25,15 +25,16 @@ public class UserRegistrationCtl extends HttpServlet {
 		String lastName = request.getParameter("lastName");
 		String login = request.getParameter("login");
 		String password = request.getParameter("password");
+
 		if (firstName == null || firstName.equals("")) {
-			request.setAttribute("firstName", "login is required");
+			request.setAttribute("firstName", "First Name is required");
 			pass = false;
 		} else if (!firstName.matches(alphabetRegex)) {
 			request.setAttribute("firstName", "Enter First Name in valid format");
 			pass = false;
 		}
 		if (lastName == null || lastName.equals("")) {
-			request.setAttribute("lastName", "Enter Last Name in valid format");
+			request.setAttribute("lastName", "Last Name in required");
 			pass = false;
 		} else if (!lastName.matches("^[A-Za-z]+$")) {
 			request.setAttribute("lastName", "Enter Last Name in valid format");
@@ -41,19 +42,20 @@ public class UserRegistrationCtl extends HttpServlet {
 		}
 
 		if (login == null || login.equals("")) {
-			request.setAttribute("login", "login is required");
+			request.setAttribute("login", "Login is required");
 			pass = false;
 		} else if (!request.getParameter("login").endsWith("@gmail.com")) {
-			request.setAttribute("login", "email is invalid format");
+			request.setAttribute("login", "Email is invalid format");
 			pass = false;
 		}
 
 		if (request.getParameter("dob") == null || request.getParameter("dob").equals("")) {
 			request.setAttribute("dob", "Date of Birth is required");
+			pass = false;
 		}
 
 		if (password == null || password.equals("")) {
-			request.setAttribute("password", "password is required");
+			request.setAttribute("password", "Password is required");
 			pass = false;
 		} else if (!request.getParameter("password").matches(strongPasswordRegex))
 
@@ -72,8 +74,8 @@ public class UserRegistrationCtl extends HttpServlet {
 
 		System.out.println("in service method: " + request.getMethod());
 
-		if (request.getMethod().equals("POST") && validate(request) == false) {
-			ServletUtility.forward("UserRegistration.jsp", request, response);
+		if (request.getMethod().equalsIgnoreCase("POST") && validate(request) == false) {
+			ServletUtility.forward("UserRegistrationView.jsp", request, response);
 			return;
 		}
 

@@ -36,7 +36,7 @@
 
 			<table border="2px" width="100%">
 
-				<tr style="background: lightgreen;">
+				<tr style="background:#E3F2FD;">
 					<th>Delete</th>
 					<th>SNo.</th>
 					<th>First Name</th>
@@ -51,7 +51,7 @@
 					UserBean bean = it.next();
 				%>
 
-				<tr align="center" style="background: yellow;">
+				<tr align="center" style="background:#EDE9FE;">
 				<td><input type="checkbox" value="<%=bean.getId() %>" name="ids"></td>
 					<td><%=index++%></td>
 					<td><%=bean.getFirstName()%></td>

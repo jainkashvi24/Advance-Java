@@ -26,21 +26,21 @@
 					<th>Login</th>
 					<td><input type="email" name="login" value=""
 						placeholder="Enter your email"></td>
-						<td style="color: red"><%=request.getAttribute("login") != null ? request.getAttribute("login") : ""%></td>
+					<td style="color: red"><%=request.getAttribute("login") != null ? request.getAttribute("login") : ""%></td>
 				</tr>
 				<tr>
 					<th>Password</th>
 					<td><input type="password" name="password" value=""
 						placeholder="Enter your Password"></td>
-						<td style="color: red"><%=request.getAttribute("password") != null ? request.getAttribute("password") : ""%></td>
+					<td style="color: red"><%=request.getAttribute("password") != null ? request.getAttribute("password") : ""%></td>
 				</tr>
 				<tr>
 					<th></th>
 					<td><input type="submit" name="operation" value="Login"></td>
 				</tr>
-							</table>
+			</table>
 		</form>
-		 <a href="ForgetCtl">Forget Password</a>
+		<a href="ForgetCtl">Forget Password</a>
 	</div>
 	<%@ include file="Footer.jsp"%>
 </body>

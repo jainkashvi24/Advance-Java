@@ -28,25 +28,30 @@
 					<th>First Name</th>
 					<td><input type="text" name="firstName" value=""
 						placeholder="Enter Your First Name"></td>
+						<td style="color: red"><%=request.getAttribute("firstName") != null ? request.getAttribute("firstName") : ""%></td>
 				</tr>
 				<tr>
 					<th>Last Name</th>
 					<td><input type="text" name="lastName" value=""
 						placeholder="Enter your Last Name"></td>
+						<td style="color: red"><%=request.getAttribute("lastName") != null ? request.getAttribute("lastName") : ""%></td>
 				</tr>
 				<tr>
 					<th>Login</th>
 					<td><input type="email" name="login" value=""
 						placeholder="Enter your email id"></td>
+						<td style="color: red"><%=request.getAttribute("login") != null ? request.getAttribute("login") : ""%></td>
 				</tr>
 				<tr>
 					<th>Password</th>
 					<td><input type="password" name="password" value=""
 						placeholder="Enter your Password"></td>
+						<td style="color: red"><%=request.getAttribute("password") != null ? request.getAttribute("password") : ""%></td>
 				</tr>
 				<tr>
 					<th>Date Of Birth</th>
 					<td><input type="date" name="dob" value=""></td>
+					<td style="color: red"><%=request.getAttribute("dob") != null ? request.getAttribute("dob") : ""%></td>
 				</tr>
 
 				<tr>

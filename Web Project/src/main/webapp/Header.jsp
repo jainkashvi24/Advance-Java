@@ -17,9 +17,9 @@
 		if (userBean != null) {
 		%>
 		<h2>
-			Hii,
+			Hey,
 			<%=userBean.getFirstName()%></h2>
-		<a href="LoginCtl?operation=logout">Logout</a> | <a href="UserCtl.do">Add
+		<a href="LoginCtl?operation=logout">Logout</a> | <a href="UserViewCtl.do">Add
 			User</a> | <a href="UserListCtl.do">User List</a> | <a
 			href="MarkSheetCtl.do">ADD MarkSheet</a> | <a
 			href="MarkSheetListCtl.do">MarkSheet List</a> | <a href="LostCtl.do">Add
@@ -28,7 +28,7 @@
 		<%
 		} else {
 		%>
-		<h2>Hii, Guest</h2>
+		<h2>Hey,Guest</h2>
 		<a href="LoginCtl">Login</a> | <a href="UserRegistrationCtl">SignUp</a>
 		|
 		<%

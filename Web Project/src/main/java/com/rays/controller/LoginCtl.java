@@ -6,7 +6,6 @@ import com.rays.bean.UserBean;
 import com.rays.model.UserModel;
 import com.rays.util.ServletUtility;
 
-import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -19,21 +18,17 @@ public class LoginCtl extends HttpServlet {
 	public boolean validate(HttpServletRequest request) {
 
 		boolean pass = true;
-		String strongPasswordRegex = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!])(?=\\S+$).{8,}$";
 
 		if (request.getParameter("login") == null || request.getParameter("login").equals("")) {
-			request.setAttribute("login", "login is required");
+			request.setAttribute("login", "Login is required");
 			pass = false;
 		} else if (!request.getParameter("login").endsWith("@gmail.com")) {
-			request.setAttribute("login", "email is invalid format");
+			request.setAttribute("login", "Email is invalid format");
 			pass = false;
 		}
 
 		if (request.getParameter("password") == null || request.getParameter("password").equals("")) {
-			request.setAttribute("password", "password is required");
-			pass = false;
-		} else if (!request.getParameter("password").matches(strongPasswordRegex)) {
-			request.setAttribute("password", "Strong password required");
+			request.setAttribute("password", "Password is required");
 			pass = false;
 		}
 
@@ -80,7 +75,7 @@ public class LoginCtl extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 
-		System.out.println("in dpo post method");
+		System.out.println("in do post method");
 		UserModel model = new UserModel();
 		UserBean bean = new UserBean();
 
@@ -104,7 +99,7 @@ public class LoginCtl extends HttpServlet {
 			 * System.out.println("User Login successfully");
 			 * request.setAttribute("success", "User Login successfully");
 			 */
-			//RequestDispatcher rd = request.getRequestDispatcher("WelcomeCtl");
+			// RequestDispatcher rd = request.getRequestDispatcher("WelcomeCtl");
 			/* rd.forward(request, response); */
 			// request.setAttribute("user", bean);
 			System.out.println("user login successfully");
@@ -118,7 +113,7 @@ public class LoginCtl extends HttpServlet {
 
 		} else {
 			System.out.println("User Not Registered or login password invalid");
-			request.setAttribute("error", "User Not Registered");
+			request.setAttribute("error", "Invalid login or password");
 		}
 
 		/*

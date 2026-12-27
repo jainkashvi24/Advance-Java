@@ -15,6 +15,31 @@ import jakarta.servlet.http.HttpServletResponse;
 @WebServlet("/ForgetCtl")
 public class ForgetCtl extends HttpServlet {
 
+	public boolean validate(HttpServletRequest request) {
+
+		boolean pass = true;
+		String login = request.getParameter("login");
+
+		if (login == null || login.equals("")) {
+			request.setAttribute("login", "Login is required");
+			pass = false;
+		} else if (!request.getParameter("login").endsWith("@gmail.com")) {
+			request.setAttribute("login", "Email is invalid format");
+			pass = false;
+		}
+
+		return pass;
+	}
+
+	@Override
+	protected void service(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+		if (request.getMethod().equalsIgnoreCase("post") && validate(request) == (false)) {
+			ServletUtility.forward("ForgetView.jsp", request, response);
+		}
+		super.service(request, response);
+	}
+
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		/*

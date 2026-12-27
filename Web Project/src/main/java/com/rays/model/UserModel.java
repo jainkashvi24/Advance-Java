@@ -110,7 +110,7 @@ public class UserModel {
 				sql.append(" and id= " + bean.getId());
 			}
 			if (bean.getFirstName() != null && bean.getFirstName().length() > 0) {
-				sql.append(" and firstName like '" + bean.getFirstName() + "% '");
+				sql.append(" and firstName like '" + bean.getFirstName() + "%'");
 			}
 			if (bean.getLastName() != null && bean.getLastName().length() > 0) {
 				sql.append(" and lastName like '" + bean.getLastName() + "%'");
@@ -231,10 +231,12 @@ public class UserModel {
 
 		} catch (Exception e) {
 			e.printStackTrace();
+		} finally {
+			JDBCDataSource.closeConnection(conn);
 		}
 		return pk + 1;
 	}
-	
+
 	public UserBean forgetPassword(String login) {
 		return findByLogin(login);
 	}

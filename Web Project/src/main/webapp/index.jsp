@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>User Profile</title>
+<title>Welcome</title>
 </head>
 <body>
 
